@@ -208,3 +208,22 @@ pub async fn enumerate_entities_for_device(
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn h66a1_discovers_a_light_without_lan_or_platform_metadata() {
+        let device = ServiceDevice::new("H66A1", "AA:BB:CC:DD:EE:FF:00:01");
+        let state = StateHandle::default();
+        let mut entities = EntityList::new();
+
+        enumerate_entities_for_device(&device, &state, &mut entities)
+            .await
+            .unwrap();
+
+        // The status sensor and diagnostic button must be joined by a light.
+        assert_eq!(entities.len(), 3);
+    }
+}

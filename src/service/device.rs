@@ -601,6 +601,22 @@ mod test {
     use super::*;
 
     #[test]
+    fn h66a1_capabilities_without_lan_or_platform_metadata() {
+        let device = Device::new("H66A1", "AA:BB:CC:DD:EE:FF:00:01");
+
+        assert!(device.lan_device.is_none());
+        assert!(device.http_device_info.is_none());
+        assert_eq!(device.device_type(), DeviceType::Light);
+        assert!(device.supports_rgb());
+        assert!(device.supports_brightness());
+        assert_eq!(device.get_color_temperature_range(), Some((2200, 6500)));
+        assert!(device.iot_api_supported());
+        assert!(device.pollable_via_iot());
+        assert!(!device.needs_platform_poll());
+        assert!(!device.resolve_quirk().unwrap().lan_api_capable);
+    }
+
+    #[test]
     fn name_compute() {
         let device = Device::new("H6000", "AA:BB:CC:DD:EE:FF:42:2A");
         assert_eq!(device.name(), "H6000_422A");

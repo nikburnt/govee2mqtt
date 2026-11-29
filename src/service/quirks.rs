@@ -183,6 +183,9 @@ fn load_quirks() -> HashMap<String, Quirk> {
         // Color temperature is more restrictive than the fallback range
         // <https://github.com/wez/govee2mqtt/issues/511>
         Quirk::lan_api_capable_light("H6022", BULB).with_color_temp_range(2700, 6500),
+        // TV Backlight 3 Pro needs explicit capabilities for account-only discovery.
+        // <https://github.com/wez/govee2mqtt/issues/565>
+        Quirk::light("H66A1", TV_BACK).with_color_temp_range(2200, 6500),
         Quirk::lan_api_capable_light("H610A", STRIP),
         // At the time of writing, the metadata
         // returned by Govee is completely bogus for this
